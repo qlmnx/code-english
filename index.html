@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code English | Английский для разработчиков</title>
+    
+    <!-- Подключаем CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Иконки Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Шрифты как в VS Code -->
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;500;600;700&family=Segoe+UI:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- === ШАПКА САЙТА === -->
+    <header class="vscode-header">
+        <div class="container">
+            <nav class="main-nav">
+                <!-- Логотип -->
+                <div class="logo">
+                    <span class="logo-icon"><i class="fas fa-code"></i></span>
+                    <span class="logo-text">Code<span class="logo-accent">English</span></span>
+                </div>
+                
+                <!-- Меню навигации -->
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Главная</a></li>
+                    <li><a href="#methods" class="nav-link">Методики</a></li>
+                    <li><a href="level1.html" class="nav-link">Уровень 1</a></li>
+                    <li><a href="level2.html" class="nav-link">Уровень 2</a></li> 
+                    <li><a href="level3.html" class="nav-link">Уровень 3</a></li>   
+                </ul>
+                
+                <!-- XP панель в шапке -->
+                <div class="xp-panel">
+                    <div class="xp-header">
+                        <span class="xp-level-badge" id="current-level-badge">
+                            <i class="fas fa-bolt"></i> <span id="current-level">Trainee</span>
+                        </span>
+                        <span class="xp-points" id="xp-points">0 XP</span>
+                    </div>
+                    <div class="xp-progress-container">
+                        <div class="xp-progress-bar" id="xp-progress-bar" style="width: 0%"></div>
+                    </div>
+                    <div class="xp-next-level" id="xp-next-level">
+                        До следующего уровня: <span id="xp-to-next">500</span> XP
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- === ГЛАВНЫЙ ЭКРАН === -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <!-- Левая колонка -->
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="code-tag">Английский</span> 
+                        <span class="code-for">для</span> 
+                        <span class="code-developers">программистов</span>
+                    </h1>
+                    
+                    <p class="hero-subtitle">
+                        Учи язык через код. Интерактивно, с геймификацией и системой опыта.
+                    </p>
+                    
+                    <!-- Одна кнопка -->
+                    <div class="hero-buttons">
+                        <a href="#methods" class="btn-primary">
+                            <i class="fas fa-info-circle"></i> Как это работает
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Правая колонка - VS Code редактор -->
+                <div class="hero-editor">
+                    <div class="editor-window">
+                        <div class="editor-tabs">
+                            <div class="tab active">hello-world.js</div>
+                        </div>
+                        <div class="editor-content">
+                            <div class="line-numbers">
+                                1<br>2<br>3<br>4<br>5
+                            </div>
+                            <pre class="code-preview"><code class="javascript"><span style="color: #6a9955;">// Учи английский через код</span>
+<span style="color: #569cd6;">function</span> <span style="color: #dcdcaa;">learnEnglish</span>(level) {
+    <span style="color: #569cd6;">const</span> skills = [
+        <span style="color: #ce9178;">'Читать документацию'</span>,
+        <span style="color: #ce9178;">'Писать commit messages'</span>,
+        <span style="color: #ce9178;">'Участвовать в code review'</span>
+    ];
+    
+    <span style="color: #569cd6;">return</span> skills.map(skill => <span style="color: #ce9178;">`${skill} + XP`</span>);
+}
+
+<span style="color: #6a9955;">// Твой прогресс будет здесь</span>
+<span style="color: #d4d4d4;">console.log(</span><span style="color: #ce9178;">'Start learning →'</span><span style="color: #d4d4d4;">);</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- === РАЗДЕЛ МЕТОДИК ОБУЧЕНИЯ === -->
+    <section id="methods" class="methods-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="code-comment">//</span> Методики обучения
+                </h2>
+                <p class="section-subtitle">
+                    Учи английский через реальные задачи разработчика
+                </p>
+            </div>
+            
+            <div class="methods-grid">
+                <div class="methods-grid">
+    <!-- Метод 1: Debug English -->
+    <div class="method-card" onclick="toggleMethod(1)">
+        <div class="method-icon">
+            <i class="fas fa-bug"></i>
+        </div>
+        <h3 class="method-title">Debug English</h3>
+        <p class="method-description">
+            Находи и исправляй ошибки в реальном коде и документации.
+        </p>
+        <div class="method-features">
+            <span class="feature-tag">+50 XP</span>
+            <span class="feature-tag">Real code</span>
+            <span class="feature-tag expand-icon"><i class="fas fa-chevron-down"></i> Подробнее</span>
+        </div>
+        
+        <!-- Скрытый блок с подробной информацией -->
+        <div class="method-details" id="method-details-1" style="display: none;">
+            <div class="details-content">
+                <h4><i class="fas fa-star"></i> Как это работает:</h4>
+                <p>Вам показывают JavaScript код с синтаксическими ошибками. Ваша задача — найти и исправить их, выбирая правильные варианты из выпадающих списков.</p>
+                
+                <h4><i class="fas fa-graduation-cap"></i> Что выучите:</h4>
+                <ul>
+                    <li>Правильное использование точек с запятой в JavaScript</li>
+                    <li>Формат записи чисел в коде (цифры, не слова)</li>
+                    <li>Синтаксис объявления переменных (let, var, const)</li>
+                    <li>Английские названия синтаксических конструкций</li>
+                </ul>
+                
+                <h4><i class="fas fa-chart-line"></i> Прогресс:</h4>
+                <div class="mini-progress">
+                    <div class="mini-progress-bar" style="width: 0%"></div>
+                </div>
+                <p class="progress-text">Пройдите уровень 1, чтобы начать</p>
+                
+                <a href="level1.html" class="details-btn">Перейти к уровню →</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Метод 2: Git Commit English -->
+    <div class="method-card" onclick="toggleMethod(2)">
+        <div class="method-icon">
+            <i class="fas fa-code-merge"></i>
+        </div>
+        <h3 class="method-title">Git Commit English</h3>
+        <p class="method-description">
+            Пиши описания коммитов и PR на английском. Получай ревью от системы.
+        </p>
+        <div class="method-features">
+            <span class="feature-tag">+30 XP</span>
+            <span class="feature-tag">Real projects</span>
+            <span class="feature-tag expand-icon"><i class="fas fa-chevron-down"></i> Подробнее</span>
+        </div>
+        
+        <div class="method-details" id="method-details-2" style="display: none;">
+            <div class="details-content">
+                <h4><i class="fas fa-star"></i> Как это работает:</h4>
+                <p>Вы пишете сообщения коммитов на английском языке, как в реальной работе. Система проверяет грамматику и дает советы по улучшению.</p>
+                
+                <h4><i class="fas fa-graduation-cap"></i> Что выучите:</h4>
+                <ul>
+                    <li>Стандартные форматы commit messages (feat:, fix:, docs:)</li>
+                    <li>Грамматика английского в технической документации</li>
+                    <li>Правильное использование времен в описаниях изменений</li>
+                    <li>Техническая лексика для разработчиков</li>
+                </ul>
+                
+                <h4><i class="fas fa-lightbulb"></i> Примеры:</h4>
+                <div class="code-example">
+                    <code>feat: add user authentication middleware</code>
+                    <code>fix: resolve null pointer exception in login</code>
+                    <code>docs: update API documentation for v2</code>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Метод 3: Code Review Chat -->
+    <div class="method-card" onclick="toggleMethod(3)">
+        <div class="method-icon">
+            <i class="fas fa-comments"></i>
+        </div>
+        <h3 class="method-title">Code Review Chat</h3>
+        <p class="method-description">
+            Обсуждай код на английском в симуляции code review. Учись выражать технические мысли.
+        </p>
+        <div class="method-features">
+            <span class="feature-tag">+40 XP</span>
+            <span class="feature-tag">Live chat</span>
+            <span class="feature-tag expand-icon"><i class="fas fa-chevron-down"></i> Подробнее</span>
+        </div>
+        
+        <div class="method-details" id="method-details-3" style="display: none;">
+            <div class="details-content">
+                <h4><i class="fas fa-star"></i> Как это работает:</h4>
+                <p>Вы участвуете в симулированном code review, где нужно комментировать код на английском, задавать вопросы и предлагать улучшения.</p>
+                
+                <h4><i class="fas fa-graduation-cap"></i> Что выучите:</h4>
+                <ul>
+                    <li>Фразы для code review (LGTM, nit, could we refactor this)</li>
+                    <li>Как задавать вопросы о коде на английском</li>
+                    <li>Как аргументировать свои предложения</li>
+                    <li>Профессиональная этика общения</li>
+                </ul>
+                
+                <h4><i class="fas fa-comment-dots"></i> Полезные фразы:</h4>
+                <div class="phrase-list">
+                    <div class="phrase">"Consider extracting this logic into a helper function"</div>
+                    <div class="phrase">"The variable naming could be more descriptive"</div>
+                    <div class="phrase">"LGTM! (Looks Good To Me)"</div>
+                    <div class="phrase">"Minor nit: could we add a comment here?"</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Метод 4: Documentation Reading -->
+    <div class="method-card" onclick="toggleMethod(4)">
+        <div class="method-icon">
+            <i class="fas fa-book-open"></i>
+        </div>
+        <h3 class="method-title">Docs Reading</h3>
+        <p class="method-description">
+            Читай официальную документацию на английском. Учи технический английский из первоисточников.
+        </p>
+        <div class="method-features">
+            <span class="feature-tag">+25 XP</span>
+            <span class="feature-tag">Tech terms</span>
+            <span class="feature-tag expand-icon"><i class="fas fa-chevron-down"></i> Подробнее</span>
+        </div>
+        
+        <div class="method-details" id="method-details-4" style="display: none;">
+            <div class="details-content">
+                <h4><i class="fas fa-star"></i> Как это работает:</h4>
+                <p>Вам предлагаются отрывки из реальной технической документации (React, Python, JavaScript). Нужно прочитать и ответить на вопросы.</p>
+                
+                <h4><i class="fas fa-graduation-cap"></i> Что выучите:</h4>
+                <ul>
+                    <li>Техническую терминологию на английском</li>
+                    <li>Как читать и понимать API документацию</li>
+                    <li>Структуру технических текстов</li>
+                    <li>Аббревиатуры и сокращения в IT</li>
+                </ul>
+                
+                <h4><i class="fas fa-file-alt"></i> Пример из документации:</h4>
+                <div class="doc-example">
+                    <p><strong>useState</strong> is a React Hook that lets you add state to functional components. It returns an array with two values: the current state and a function to update it.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Карточка уровня -->
+    <div class="method-card" onclick="location.href='level1.html'" style="cursor: pointer; background: linear-gradient(135deg, #2d2d2d, #1e1e1e); border: 2px solid #4ec9b0;">
+        <div class="method-icon" style="background: #4ec9b0;">
+            <i class="fas fa-play"></i>
+        </div>
+        <h3 class="method-title">Играть сейчас!</h3>
+        <p class="method-description">
+            Попробуй первый уровень "Debug English" прямо сейчас. Исправляй баги и учи английский.
+        </p>
+        <div class="method-features">
+            <span class="feature-tag" style="background: #4ec9b0; color: #1e1e1e;">+100 XP</span>
+            <span class="feature-tag">Начать игру →</span>
+        </div>
+    </div>
+</div>        
+    </section>
+<!-- === СЕКЦИЯ ДОСТИЖЕНИЙ И ПРОГРЕССА === -->
+<section id="achievements" class="achievements-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="code-comment">//</span> Мои достижения
+            </h2>
+            <p class="section-subtitle">
+                Твой прогресс в изучении английского
+            </p>
+        </div>
+        
+        <!-- Статистика - компактные карточки -->
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="total-xp">0</span>
+                    <span class="stat-label">Всего XP</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="completed-levels">0</span>
+                    <span class="stat-label">Пройдено уровней</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-bug"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="fixed-bugs">0</span>
+                    <span class="stat-label">Исправлено багов</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Прогресс по уровням - компактный список -->
+        <div class="levels-progress">
+            <h3 class="progress-title">Доступные уровни</h3>
+            <div class="levels-list" id="levels-list">
+                <!-- Уровень 1 -->
+                <a href="level1.html" class="level-progress-item-link" data-level="1" style="text-decoration: none;">
+                    <div class="level-progress-item" data-level="1">
+                        <div class="level-info">
+                            <span class="level-number">1</span>
+                            <span class="level-name">Debug English</span>
+                        </div>
+                        <div class="level-status" id="level-1-status">
+                            <i class="fas fa-play"></i> Доступно
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Уровень 2 -->
+                <div class="level-progress-item-wrapper" data-level="2">
+                    <div class="level-progress-item locked" data-level="2">
+                        <div class="level-info">
+                            <span class="level-number">2</span>
+                            <span class="level-name">Functions</span>
+                        </div>
+                        <div class="level-status" id="level-2-status">
+                            <i class="fas fa-lock"></i> Заблокировано
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Уровень 3 -->
+                <div class="level-progress-item-wrapper" data-level="3">
+                    <div class="level-progress-item locked" data-level="3">
+                        <div class="level-info">
+                            <span class="level-number">3</span>
+                            <span class="level-name">Comments & Documentation</span>
+                        </div>
+                        <div class="level-status" id="level-3-status">
+                            <i class="fas fa-lock"></i> Заблокировано
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Последние действия - компактный список -->
+        <div class="recent-activity">
+            <h3 class="progress-title">Последние действия</h3>
+            <div class="activity-list" id="activity-list">
+                <div class="activity-item">
+                    <span class="activity-time">--:--:--</span>
+                    <span class="activity-text">Начни первый урок!</span>
+                    <span class="activity-xp"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+   
+    <!-- === ПОДВАЛ САЙТА (УПРОЩЕННЫЙ) === -->
+    <footer class="vscode-footer">
+        <div class="container">
+            <div class="footer-content" style="grid-template-columns: 1fr 1fr; max-width: 800px; margin: 0 auto;">
+                <!-- Лого и описание -->
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-icon"><i class="fas fa-code"></i></span>
+                        <span class="logo-text">Code<span class="logo-accent">English</span></span>
+                    </div>
+                    <p class="footer-description" style="max-width: 300px;">
+                        Изучай английский через код. Дебажь, рефактори, коммить свой прогресс.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Контакт -->
+                <div class="footer-contact">
+                    <h4 class="footer-title">Контакты</h4>
+                    <p class="contact-info">
+                        <i class="fas fa-envelope"></i> 
+                        <a href="mailto:sakyra3579@gmail.com">sakyra2579@gmail.com</a>
+                    </p>
+                    <p class="contact-info">
+                         <i class="fab fa-telegram"></i> 
+                        <a href="https://t.me/@qlmnx">@qlmnx</a>
+                    </p>
+                    <p class="contact-info">
+        <i class="fab fa-github"></i> 
+        <a href="https://github.com/qlmnx/debug-english-game">github.com/qlmnx/debug-english-game</a>
+    </p>
+</div>
+                    <p class="contact-info">
+                        <i class="fas fa-bug"></i> 
+                        Нашли баг? Сообщите
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Копирайт -->
+            <div class="footer-bottom" style="border-top: 1px solid #333; margin-top: 40px; padding-top: 30px; text-align: center;">
+                <div class="copyright">
+                    &copy; 2026 Code English.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка "Наверх" -->
+    <button id="scrollTop" class="scroll-top-btn">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Подключаем JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
