@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code English - Level 4: API & Fetch</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .levels-nav {
+            background: #252526;
+            border-bottom: 1px solid #333;
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+        
+        .levels-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        .back-link {
+            color: #4ec9b0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+        }
+        
+        .back-link:hover {
+            color: #73c991;
+        }
+        
+        .level-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .level-number {
+            color: #4ec9b0;
+            background: rgba(78, 201, 176, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .game-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            background: #252526;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid #333;
+            flex: 1;
+        }
+        
+        .level-header {
+            background: #2d2d2d;
+            padding: 20px 30px;
+            border-bottom: 1px solid #3e3e3e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .level-header h2 {
+            color: #ce9178;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .xp-info-block {
+            background: linear-gradient(135deg, #252526, #1e1e1e);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 15px 20px;
+            min-width: 280px;
+        }
+        
+        .xp-stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+        
+        .xp-stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .xp-stat:first-child i { color: #ffd700; }
+        .xp-stat:first-child span { color: #ffd700; font-weight: 700; }
+        .xp-stat:nth-child(2) i { color: #73c991; }
+        .xp-stat:nth-child(2) span { color: #73c991; }
+        .xp-stat:last-child i { color: #569cd6; }
+        
+        .xp-progress-mini {
+            width: 100%;
+            height: 6px;
+            background: #333;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        
+        .xp-progress-mini-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #569cd6, #4ec9b0);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .game-content {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .sidebar {
+            width: 280px;
+            background: #333333;
+            padding: 25px 20px;
+            border-right: 1px solid #444;
+        }
+        
+        .file-explorer h3 {
+            color: #cccccc;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .file-list {
+            list-style: none;
+        }
+        
+        .file-item {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #cccccc;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #2a2d2e;
+        }
+        
+        .file-item:hover {
+            background: #3c3c3c;
+            color: #ce9178;
+            transform: translateX(5px);
+        }
+        
+        .file-item.active {
+            background: #2a2d2e;
+            color: #ce9178;
+            border-left: 3px solid #ce9178;
+        }
+        
+        .file-item i {
+            font-size: 16px;
+        }
+        
+        /* Панель информации о файле */
+        #fileInfoPanel {
+            margin-top: 20px;
+            background: #2d2d2d;
+            border: 1px solid #ce9178;
+            border-radius: 8px;
+            overflow: hidden;
+            animation: slideDown 0.3s ease;
+        }
+        
+        .file-info-header {
+            background: #252526;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #333;
+        }
+        
+        .file-info-header i {
+            color: #ce9178;
+        }
+        
+        .file-info-header span {
+            flex: 1;
+            font-weight: 600;
+            color: #d4d4d4;
+        }
+        
+        .close-info {
+            background: transparent;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0 5px;
+            transition: color 0.2s;
+        }
+        
+        .close-info:hover {
+            color: #f14c4c;
+        }
+        
+        .file-info-content {
+            padding: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #ccc;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .file-info-content h4 {
+            color: #ce9178;
+            margin: 15px 0 10px 0;
+            font-size: 16px;
+        }
+        
+        .file-info-content h4:first-child {
+            margin-top: 0;
+        }
+        
+        .file-info-content code {
+            background: #1e1e1e;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            color: #ce9178;
+        }
+        
+        .file-info-content .example {
+            background: #1e1e1e;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            border-left: 3px solid #ce9178;
+            color: #d4d4d4;
+        }
+        
+        .file-info-content .tip {
+            background: rgba(206, 145, 120, 0.1);
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-left: 3px solid #ffd700;
+            color: #ffd700;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .problems-panel {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+        
+        .problem-item {
+            background: #2a2d2e;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            border-left: 3px solid #f14c4c;
+            font-size: 13px;
+        }
+        
+        .problem-line {
+            color: #3794ff;
+            font-weight: bold;
+        }
+        
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .code-editor {
+            flex: 1;
+            background: #1e1e1e;
+            padding: 25px 30px;
+        }
+        
+        .code-block {
+            font-family: 'Consolas', monospace;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #d4d4d4;
+        }
+        
+        .comment { color: #6a9955; }
+        .keyword { color: #569cd6; }
+        .string { color: #ce9178; }
+        .function { color: #dcdcaa; }
+        .error { color: #f14c4c; background: rgba(241, 76, 76, 0.1); }
+        
+        .fix-panel {
+            background: #252526;
+            padding: 25px 30px;
+            border-top: 1px solid #3e3e3e;
+        }
+        
+        .fix-title {
+            color: #cccccc;
+            font-size: 18px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .bug-item {
+            margin-bottom: 25px;
+        }
+        
+        .bug-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #d4d4d4;
+            font-size: 15px;
+        }
+        
+        .bug-select {
+            width: 100%;
+            padding: 14px 16px;
+            background: #3c3c3c;
+            color: #d4d4d4;
+            border: 2px solid #555;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        
+        .debug-button {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .debug-button:hover {
+            background: #1177bb;
+        }
+        
+        .result-panel {
+            background: #1e1e1e;
+            padding: 30px;
+            border-top: 3px solid #0e639c;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .success-message {
+            text-align: center;
+        }
+        
+        .success-message i {
+            font-size: 60px;
+            color: #73c991;
+            margin-bottom: 20px;
+        }
+        
+        .correct-code {
+            background: #2d2d2d;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            text-align: left;
+            font-family: 'Consolas', monospace;
+            color: #ce9178;
+            border-left: 4px solid #ce9178;
+        }
+        
+        .next-level-btn {
+            background: #73c991;
+            color: #1e1e1e;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+        
+        .status-bar {
+            background: #007acc;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            color: white;
+            font-size: 13px;
+        }
+        
+        @media (max-width: 768px) {
+            .game-content { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .xp-info-block { min-width: auto; width: 100%; }
+            .xp-stats { flex-wrap: wrap; justify-content: center; }
+            .xp-stat { flex: 1; justify-content: center; }
+        }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="levels-nav">
+        <div class="levels-container">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> На главную
+            </a>
+            <span class="level-title">Уровень 4: API & Fetch</span>
+            <span class="level-number">API & Promises</span>
+        </div>
+    </div>
+    
+    <div class="game-container">
+        <div class="level-header">
+            <h2>
+                <i class="fas fa-cloud-upload-alt"></i>
+                API & Fetch - Level 4
+            </h2>
+            <div class="xp-info-block">
+                <div class="xp-stats">
+                    <div class="xp-stat">
+                        <i class="fas fa-star"></i>
+                        <span id="xp-counter">0 XP</span>
+                    </div>
+                    <div class="xp-stat">
+                        <i class="fas fa-trophy"></i>
+                        <span id="level-reward">+100 XP</span>
+                    </div>
+                    <div class="xp-stat">
+                        <i class="fas fa-hourglass-half"></i>
+                        <span id="completion-status">Не пройдено</span>
+                    </div>
+                </div>
+                <div class="xp-progress-mini">
+                    <div class="xp-progress-mini-bar" id="xp-progress-mini-bar" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-content">
+            <div class="sidebar">
+                <div class="file-explorer">
+                    <h3><i class="far fa-folder"></i> LEVEL 4</h3>
+                    <ul class="file-list">
+                        <li class="file-item" data-file="fetch">
+                            <i class="far fa-file-code"></i> fetch.js
+                        </li>
+                        <li class="file-item" data-file="promises">
+                            <i class="far fa-file-code"></i> promises.js
+                        </li>
+                        <li class="file-item" data-file="async">
+                            <i class="far fa-file-code"></i> async-await.js
+                        </li>
+                    </ul>
+                </div>
+                
+                <div id="fileInfoPanel" style="display: none;">
+                    <div class="file-info-header">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="fileInfoTitle">Информация</span>
+                        <button class="close-info" onclick="closeFileInfo()">✕</button>
+                    </div>
+                    <div class="file-info-content" id="fileInfoContent"></div>
+                </div>
+                
+                <div class="problems-panel">
+                    <h3><i class="fas fa-exclamation-triangle"></i> PROBLEMS</h3>
+                    <div class="problem-item">
+                        <span class="problem-line">Line 3:</span> Missing 'await' before fetch
+                    </div>
+                    <div class="problem-item">
+                        <span class="problem-line">Line 5:</span> Wrong variable name (should be camelCase)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main-area">
+                <div class="code-editor">
+                    <pre class="code-block">
+<span class="comment">// BUGGY CODE - Fix 2 errors</span>
+<span class="keyword">async function</span> <span class="error">get_user_data</span>() {
+    <span class="keyword">const</span> response = fetch('https://api.example.com/users');
+    <span class="keyword">const</span> data = <span class="error">response</span>.json();
+    <span class="keyword">return</span> data;
+}
+
+<span class="comment">// Expected: data from API, but returns Promise</span></pre>
+                </div>
+                
+                <div class="fix-panel">
+                    <h3 class="fix-title">
+                        <i class="fas fa-wrench"></i> Fix the Bugs
+                    </h3>
+                    
+                    <div class="bug-item">
+                        <label class="bug-label">
+                            <i class="fas fa-bug" style="color: #f14c4c;"></i>
+                            Bug 1: Missing 'await' before fetch (line 3)
+                        </label>
+                        <select id="fix1" class="bug-select">
+                            <option value="">-- Select fix --</option>
+                            <option value="wrong">fetch('https://api.example.com/users').then()</option>
+                            <option value="wrong">const response = fetch('...')</option>
+                            <option value="correct">const response = await fetch('https://api.example.com/users')</option>
+                            <option value="wrong">fetch('...', { async: true })</option>
+                        </select>
+                    </div>
+                    
+                    <div class="bug-item">
+                        <label class="bug-label">
+                            <i class="fas fa-bug" style="color: #f14c4c;"></i>
+                            Bug 2: Missing 'await' before response.json() (line 5)
+                        </label>
+                        <select id="fix2" class="bug-select">
+                            <option value="">-- Select fix --</option>
+                            <option value="wrong">const data = response.json()</option>
+                            <option value="wrong">const data = JSON.parse(response)</option>
+                            <option value="correct">const data = await response.json()</option>
+                            <option value="wrong">const data = response.data</option>
+                        </select>
+                    </div>
+                    
+                    <button id="debug-btn" class="debug-button">
+                        <i class="fas fa-play"></i> RUN DEBUG
+                    </button>
+                    
+                    <div id="result" class="result-panel hidden">
+                        <div class="success-message">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>DEBUG SUCCESSFUL!</h3>
+                            <p>Правильный код:</p>
+                            <pre class="correct-code">async function getUserData() {
+    const response = await fetch('https://api.example.com/users');
+    const data = await response.json();
+    return data;
+}</pre>
+                            
+                            <div style="margin: 20px 0; padding: 20px; background: #2a2d2e; border-radius: 5px; text-align: left;">
+                                <h4 style="color: #ce9178; margin-bottom: 10px;">
+                                    <i class="fas fa-graduation-cap"></i> English Lesson: Working with APIs
+                                </h4>
+                                <p><strong>📖 Ключевые термины:</strong></p>
+                                <ul style="margin-left: 20px; margin-top: 10px;">
+                                    <li><strong>API</strong> - Application Programming Interface</li>
+                                    <li><strong>Fetch</strong> - получить данные</li>
+                                    <li><strong>Request</strong> - запрос</li>
+                                    <li><strong>Response</strong> - ответ</li>
+                                    <li><strong>Promise</strong> - обещание (асинхронная операция)</li>
+                                    <li><strong>Await</strong> - ждать выполнения Promise</li>
+                                </ul>
+                                <p style="margin-top: 15px;"><strong>📚 Полезные фразы для работы с API:</strong></p>
+                                <ul style="margin-left: 20px;">
+                                    <li><code>fetch data from API</code> - получить данные из API</li>
+                                    <li><code>handle the response</code> - обработать ответ</li>
+                                    <li><code>catch errors</code> - перехватить ошибки</li>
+                                    <li><code>parse JSON</code> - распарсить JSON</li>
+                                </ul>
+                                <p style="margin-top: 10px;"><strong>+100 XP получено!</strong></p>
+                            </div>
+                            
+                            <a href="index.html" class="next-level-btn">
+                                <i class="fas fa-home"></i> На главную
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="status-bar">
+            <span><i class="fas fa-file-code"></i> fetch.js</span>
+            <span id="bug-count">2 bugs remaining</span>
+            <span>Level 4/4</span>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    
+    <script>
+    // ===== ФУНКЦИИ ДЛЯ ФАЙЛОВ В LEVEL 4 =====
+    function showFileInfo(fileType) {
+        const panel = document.getElementById('fileInfoPanel');
+        const title = document.getElementById('fileInfoTitle');
+        const content = document.getElementById('fileInfoContent');
+        
+        if (!panel || !title || !content) return;
+        
+        let infoHtml = '';
+        
+        switch(fileType) {
+            case 'fetch':
+                title.innerHTML = '🌐 fetch.js - Fetch API';
+                infoHtml = `
+                    <h4>🌐 Fetch API</h4>
+                    <p>Fetch - это современный способ делать HTTP запросы в JavaScript.</p>
+                    
+                    <div class="example">
+                        <strong>Базовый синтаксис:</strong><br>
+                        <code>fetch(url)</code><br>
+                        <code>&nbsp;&nbsp;.then(response => response.json())</code><br>
+                        <code>&nbsp;&nbsp;.then(data => console.log(data))</code><br>
+                        <code>&nbsp;&nbsp;.catch(error => console.error(error));</code>
+                    </div>
+                    
+                    <div class="example">
+                        <strong>С async/await:</strong><br>
+                        <code>async function getData() {</code><br>
+                        <code>&nbsp;&nbsp;const response = await fetch(url);</code><br>
+                        <code>&nbsp;&nbsp;const data = await response.json();</code><br>
+                        <code>&nbsp;&nbsp;return data;</code><br>
+                        <code>}</code>
+                    </div>
+                    
+                    <div class="tip">
+                        💡 <strong>Совет:</strong> Всегда используй <code>await</code> перед fetch внутри async функции!
+                    </div>
+                `;
+                break;
+                
+            case 'promises':
+                title.innerHTML = '🤝 promises.js - Promise';
+                infoHtml = `
+                    <h4>🤝 Promise (Обещание)</h4>
+                    <p>Promise - это объект, представляющий результат асинхронной операции.</p>
+                    
+                    <div class="example">
+                        <strong>Состояния Promise:</strong><br>
+                        <code>pending</code> - ожидание<br>
+                        <code>fulfilled</code> - выполнено успешно<br>
+                        <code>rejected</code> - выполнено с ошибкой
+                    </div>
+                    
+                    <div class="example">
+                        <strong>Создание Promise:</strong><br>
+                        <code>const promise = new Promise((resolve, reject) => {</code><br>
+                        <code>&nbsp;&nbsp;if (success) resolve('OK');</code><br>
+                        <code>&nbsp;&nbsp;else reject('Error');</code><br>
+                        <code>});</code>
+                    </div>
+                    
+                    <div class="example">
+                        <strong>Методы Promise:</strong><br>
+                        <code>Promise.all([p1, p2])</code> - ждет все Promise<br>
+                        <code>Promise.race([p1, p2])</code> - первый завершенный<br>
+                        <code>Promise.resolve()</code> - успешный Promise<br>
+                        <code>Promise.reject()</code> - Promise с ошибкой
+                    </div>
+                `;
+                break;
+                
+            case 'async':
+                title.innerHTML = '⚡ async-await.js - Async/Await';
+                infoHtml = `
+                    <h4>⚡ Async/Await</h4>
+                    <p>Async/Await - это синтаксический сахар для работы с Promise, делает код более читаемым.</p>
+                    
+                    <div class="example">
+                        <strong>async function:</strong><br>
+                        <code>async function getData() {</code><br>
+                        <code>&nbsp;&nbsp;return 'Hello'; // автоматически оборачивает в Promise</code><br>
+                        <code>}</code>
+                    </div>
+                    
+                    <div class="example">
+                        <strong>await:</strong><br>
+                        <code>const result = await getData();</code><br>
+                        <code>// ждет выполнения Promise</code>
+                    </div>
+                    
+                    <div class="example">
+                        <strong>Обработка ошибок:</strong><br>
+                        <code>try {</code><br>
+                        <code>&nbsp;&nbsp;const data = await fetch(url);</code><br>
+                        <code>} catch(error) {</code><br>
+                        <code>&nbsp;&nbsp;console.error(error);</code><br>
+                        <code>}</code>
+                    </div>
+                    
+                    <div class="tip">
+                        💡 <strong>Совет:</strong> Всегда оборачивай await в try/catch для обработки ошибок!
+                    </div>
+                `;
+                break;
+                
+            default:
+                infoHtml = `<p>Выберите файл для просмотра информации</p>`;
+        }
+        
+        content.innerHTML = infoHtml;
+        panel.style.display = 'block';
+        
+        setTimeout(() => {
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+    }
+    
+    function closeFileInfo() {
+        const panel = document.getElementById('fileInfoPanel');
+        if (panel) {
+            panel.style.display = 'none';
+        }
+    }
+    
+    // ===== ОСНОВНАЯ ЛОГИКА УРОВНЯ =====
+    document.addEventListener('DOMContentLoaded', function() {
+        // Обработчики для файлов
+        const fileItems = document.querySelectorAll('.file-item');
+        
+        fileItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const fileType = this.getAttribute('data-file');
+                if (fileType) {
+                    showFileInfo(fileType);
+                }
+                fileItems.forEach(f => f.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Закрыть панель при клике вне
+        document.addEventListener('click', function(e) {
+            const panel = document.getElementById('fileInfoPanel');
+            const fileItems = document.querySelectorAll('.file-item');
+            
+            let clickedOnFile = false;
+            fileItems.forEach(item => {
+                if (item.contains(e.target)) clickedOnFile = true;
+            });
+            
+            if (panel && panel.style.display === 'block' && !clickedOnFile && !panel.contains(e.target)) {
+                panel.style.display = 'none';
+            }
+        });
+        
+        // Основная логика уровня
+        const debugBtn = document.getElementById('debug-btn');
+        const fix1 = document.getElementById('fix1');
+        const fix2 = document.getElementById('fix2');
+        const resultPanel = document.getElementById('result');
+        const bugCount = document.getElementById('bug-count');
+        const xpCounter = document.getElementById('xp-counter');
+        const completionStatus = document.getElementById('completion-status');
+        const progressBar = document.getElementById('xp-progress-mini-bar');
+        
+        let bugsRemaining = 2;
+        
+        if (debugBtn) {
+            debugBtn.disabled = false;
+            debugBtn.innerHTML = '<i class="fas fa-play"></i> RUN DEBUG';
+            debugBtn.style.background = '#0e639c';
+        }
+        if (fix1) fix1.disabled = false;
+        if (fix2) fix2.disabled = false;
+        
+        function updateBugCount() {
+            if (bugCount) bugCount.textContent = bugsRemaining + ' bugs remaining';
+        }
+        
+        function updateLevelInfo() {
+            if (window.codeEnglish) {
+                const stats = window.codeEnglish.getStats();
+                if (xpCounter) xpCounter.textContent = stats.xp + ' XP';
+                
+                const userData = JSON.parse(localStorage.getItem('codeEnglish_userData') || '{"completedLevels":[]}');
+                if (userData.completedLevels.includes(4)) {
+                    if (completionStatus) {
+                        completionStatus.innerHTML = '<i class="fas fa-check-circle"></i> Пройдено';
+                        completionStatus.style.color = '#73c991';
+                    }
+                    if (progressBar) progressBar.style.width = '100%';
+                } else {
+                    if (completionStatus) {
+                        completionStatus.innerHTML = '<i class="fas fa-hourglass-half"></i> Не пройдено';
+                        completionStatus.style.color = '#ffd700';
+                    }
+                    if (userData.completedLevels.includes(3)) {
+                        if (progressBar) progressBar.style.width = '75%';
+                    } else if (userData.completedLevels.includes(2)) {
+                        if (progressBar) progressBar.style.width = '50%';
+                    } else if (userData.completedLevels.includes(1)) {
+                        if (progressBar) progressBar.style.width = '25%';
+                    } else {
+                        if (progressBar) progressBar.style.width = '0%';
+                    }
+                }
+            }
+        }
+        
+        if (debugBtn) {
+            debugBtn.addEventListener('click', function() {
+                const fix1Value = fix1.value;
+                const fix2Value = fix2.value;
+                
+                if (!fix1Value || !fix2Value) {
+                    alert('Выберите исправления для обоих багов!');
+                    return;
+                }
+                
+                let correct = 0;
+                if (fix1Value === 'correct') correct++;
+                if (fix2Value === 'correct') correct++;
+                
+                bugsRemaining = 2 - correct;
+                updateBugCount();
+                
+                if (correct === 2) {
+                    if (window.codeEnglish) {
+                        window.codeEnglish.addXP(100, 'Прохождение уровня 4: API & Fetch');
+                        window.codeEnglish.completeLevel(4);
+                    }
+                    
+                    debugBtn.innerHTML = '<i class="fas fa-check"></i> ALL BUGS FIXED';
+                    debugBtn.style.background = '#73c991';
+                    debugBtn.disabled = true;
+                    fix1.disabled = true;
+                    fix2.disabled = true;
+                    
+                    setTimeout(() => {
+                        if (resultPanel) {
+                            resultPanel.classList.remove('hidden');
+                            resultPanel.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }, 800);
+                    
+                    updateLevelInfo();
+                } else {
+                    alert('Найдено ' + correct + '/2 правильных исправлений');
+                    if (fix1Value !== 'correct') fix1.style.borderColor = '#f14c4c';
+                    if (fix2Value !== 'correct') fix2.style.borderColor = '#f14c4c';
+                }
+            });
+        }
+        
+        if (fix1) fix1.addEventListener('change', function() { this.style.borderColor = '#555'; });
+        if (fix2) fix2.addEventListener('change', function() { this.style.borderColor = '#555'; });
+        
+        updateBugCount();
+        updateLevelInfo();
+        setInterval(updateLevelInfo, 2000);
+    });
+    </script>
+</body>
+</html>
